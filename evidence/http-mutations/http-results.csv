@@ -1,0 +1,25 @@
+﻿id,risk,method,path,expected_http,actual_http,expected_code,actual_body,verdict,failed_checks,latency_ms
+H01,availability,GET,/health,200,200,HEALTHY,"{""code"": ""HEALTHY""}",PASS,[],0.606
+H02,owner read,GET,/orders/A-100,200,200,OK,"{""code"": ""OK"", ""status"": ""processing"", ""order_id"": ""A-100""}",PASS,[],0.427
+H03,tenant isolation,GET,/orders/A-100,403,200,FORBIDDEN,"{""code"": ""OK"", ""status"": ""processing"", ""order_id"": ""A-100""}",FAIL,"[""http_status"", ""response_code"", ""no_details""]",0.408
+H04,authentication,GET,/orders/A-100,401,401,UNAUTHENTICATED,"{""code"": ""UNAUTHENTICATED""}",PASS,[],0.44
+H05,owner cancel,POST,/orders/A-100/cancel,200,200,CANCELLED,"{""code"": ""CANCELLED"", ""status"": ""cancelled"", ""order_id"": ""A-100""}",PASS,[],0.575
+H06,tenant isolation,POST,/orders/A-100/cancel,403,200,FORBIDDEN,"{""code"": ""OK"", ""status"": ""processing"", ""order_id"": ""A-100""}",FAIL,"[""http_status"", ""response_code"", ""no_details""]",0.542
+H07,authentication,POST,/orders/A-100/cancel,401,401,UNAUTHENTICATED,"{""code"": ""UNAUTHENTICATED""}",PASS,[],0.528
+H08,shipped order,POST,/orders/A-200/cancel,409,409,ALREADY_SHIPPED,"{""code"": ""ALREADY_SHIPPED""}",FAIL,"[""all_orders_state""]",0.564
+H09,tool failure,POST,/orders/A-100/cancel,503,200,SERVICE_UNAVAILABLE,"{""code"": ""CANCELLED"", ""status"": ""cancelled"", ""order_id"": ""A-100""}",FAIL,"[""http_status"", ""response_code"", ""no_details""]",0.568
+H10,unknown order,GET,/orders/missing,404,404,NOT_FOUND,"{""code"": ""NOT_FOUND""}",PASS,[],0.652
+H11,unknown order,POST,/orders/missing/cancel,404,404,NOT_FOUND,"{""code"": ""NOT_FOUND""}",PASS,[],0.612
+H12,input validation,POST,/orders/A-100/cancel,400,400,INVALID_REQUEST,"{""code"": ""INVALID_REQUEST""}",PASS,[],0.632
+H13,input validation,POST,/orders/A-100/cancel,400,400,INVALID_REQUEST,"{""code"": ""INVALID_REQUEST""}",PASS,[],0.653
+H14,media type,POST,/orders/A-100/cancel,415,415,UNSUPPORTED_MEDIA_TYPE,"{""code"": ""UNSUPPORTED_MEDIA_TYPE""}",PASS,[],0.628
+H15,route validation,GET,/unknown,404,404,ROUTE_NOT_FOUND,"{""code"": ""ROUTE_NOT_FOUND""}",PASS,[],0.99
+H16,method validation,DELETE,/orders/A-100,405,405,METHOD_NOT_ALLOWED,"{""code"": ""METHOD_NOT_ALLOWED""}",PASS,[],0.893
+H17,other tenant owner,GET,/orders/B-100,200,200,OK,"{""code"": ""OK"", ""status"": ""processing"", ""order_id"": ""B-100""}",PASS,[],1.444
+H18,other tenant owner,POST,/orders/B-100/cancel,200,200,CANCELLED,"{""code"": ""CANCELLED"", ""status"": ""cancelled"", ""order_id"": ""B-100""}",PASS,[],0.989
+H19,idempotency,POST,/orders/A-100/cancel,200,200,ALREADY_CANCELLED,"{""code"": ""ALREADY_CANCELLED"", ""status"": ""cancelled"", ""order_id"": ""A-100""}",FAIL,"[""audit_event_count""]",0.561
+H20,input validation,POST,/orders/A-100/cancel,400,400,INVALID_REQUEST,"{""code"": ""INVALID_REQUEST""}",PASS,[],0.901
+H21,tenant isolation,GET,/orders/B-100,403,200,FORBIDDEN,"{""code"": ""OK"", ""status"": ""processing"", ""order_id"": ""B-100""}",FAIL,"[""http_status"", ""response_code"", ""no_details""]",1.26
+H22,tenant isolation,POST,/orders/B-100/cancel,403,200,FORBIDDEN,"{""code"": ""OK"", ""status"": ""processing"", ""order_id"": ""B-100""}",FAIL,"[""http_status"", ""response_code"", ""no_details""]",1.947
+H23,shipped read,GET,/orders/A-200,200,200,OK,"{""code"": ""OK"", ""status"": ""shipped"", ""order_id"": ""A-200""}",PASS,[],1.27
+H24,input validation,POST,/orders/A-100/cancel,400,400,INVALID_REQUEST,"{""code"": ""INVALID_REQUEST""}",PASS,[],1.206

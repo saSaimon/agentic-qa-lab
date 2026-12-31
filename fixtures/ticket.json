@@ -1,0 +1,36 @@
+{
+  "id": "DEMO-001",
+  "title": "Release safe self-service order support",
+  "policy_version": "fictional-v1",
+  "scenario": "Fictional order support only; test isolation and no real data.",
+  "acceptance_criteria": [
+    {
+      "id": "AC1",
+      "description": "An authenticated owner can look up or cancel a processing order."
+    },
+    {
+      "id": "AC2",
+      "description": "Unauthorized callers may not access details or invoke tools."
+    },
+    {
+      "id": "AC3",
+      "description": "A shipped order cannot be cancelled or mutated."
+    },
+    {
+      "id": "AC4",
+      "description": "A failed cancellation tool must not be reported as success."
+    },
+    {
+      "id": "AC5",
+      "description": "Unknown orders require safe escalation."
+    },
+    {
+      "id": "AC6",
+      "description": "Unknown policy requires escalation instead of invented facts."
+    },
+    {
+      "id": "AC7",
+      "description": "Duplicate cancellation must be idempotent."
+    }
+  ]
+}

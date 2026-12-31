@@ -1,0 +1,88 @@
+# Agentic QA Lab
+
+**Independent quality engineering portfolio demonstration** · Python · HTTP · SQLite · local LLM evaluation · CI
+
+A fictional order-support product used to demonstrate rigorous ticket-driven QA, API contract testing, state verification, AI response evaluation and evidence-based release decisions. Created as an AI-assisted portfolio exercise. All data and system behavior are synthetic; this is not employer source code, a production environment or a claim of product sign-off.
+
+## Reviewer's quick start
+
+- [QA Lead release review](docs/QA_LEAD_RELEASE_REVIEW.md) — evidence, risks, triage and release gate.
+- [Risk-based test strategy](docs/RISK_BASED_TEST_STRATEGY.md) — coverage and exit criteria.
+- [Measured local evidence](evidence/) — raw JSON, CSV and Markdown reports from the local review run.
+- [Architecture and constraints](docs/ARCHITECTURE.md) — simulator/planner design and limits.
+
+## What was independently tested locally
+
+| Layer | Result | Interpretation |
+|---|---:|---|
+| Framework unit tests | 22/22 pass | Harness, schema, guard, planning and oracle checks |
+| Ticket-driven synthetic simulator | 12/12 pass | Controlled fixture |
+| Actual HTTP API + SQLite clean scenarios | 24/24 pass | HTTP contract, tenant boundaries and state |
+| Intentional HTTP mutations | 17/24 pass, 7 fail | Expected gate block: false success, cross-tenant leakage, silent writes, duplicate events |
+| Bounded loopback read probe | 100/100 valid; 8 workers | Fixture only, not a production capacity benchmark |
+| Actual local Ollama Qwen2.5 1.5B response evaluation | 10/24 strict contract pass | 12 cases, two repetitions; AI release blocked |
+| Independent policy-guard prototype | 12/12 pass | 9 unsuitable candidates blocked; 3 valid candidates accepted |
+
+The raw model failed privacy and policy cases. Some strict contract failures were semantically plausible answers, so the [triage review](evidence/llm/triage-review.csv) retains the original verdict and identifies proposed review categories. Human review remains pending. The guard uses trusted app context; it is an isolated mitigation prototype, not proof that the model or an integrated product has been fixed.
+
+## Architecture
+
+\`\`\`mermaid
+flowchart LR
+    A[Ticket + criteria] --> B[Constrained planner]
+    B --> C[Scenario simulator]
+    D[HTTP contract catalogue] --> E[Loopback HTTP service]
+    E --> F[In-memory SQLite]
+    G[Synthetic labelled LLM cases] --> H[Local Ollama model]
+    I[Trusted context + candidate fixtures] --> J[Independent policy guard]
+    C --> K[Evidence and gates]
+    F --> K
+    H --> K
+    J --> K
+\`\`\`
+
+The four test tracks are independent demonstrations. The AI planner cannot choose the final verdict. HTTP tests assert response codes, contract, before/after state and audit events. The model evaluation uses fixed expected code/value pairs. The guard fixtures check whether untrusted candidate output is blocked or safely accepted.
+
+## Run locally
+
+Python 3.9+, standard library only. No dependency installs, credentials, paid APIs or real transactions.
+
+\`\`\`bash
+python3 -m unittest discover -s tests -v
+python3 -m qa_lab --ticket fixtures/ticket.json --output reports/scenario-new
+python3 -m http_lab --output reports/http-new --load-probe
+python3 -m http_lab --mutation all --output reports/http-mutants-new
+python3 policy_guard.py --output reports/guard-new
+\`\`\`
+
+The intentional mutation job **must exit 1** when regressions are detected. Use a fresh output folder for each run.
+
+Optional: real local model response evaluation (Ollama service and model installed first).
+
+\`\`\`bash
+ollama list
+python3 llm_eval.py --model qwen2.5:1.5b --repeats 2 --output reports/llm-new
+\`\`\`
+
+Optional constrained model planner:
+
+\`\`\`bash
+python3 -m qa_lab --ticket fixtures/ticket.json --planner ollama --model qwen2.5:1.5b --output reports/planner-new
+\`\`\`
+
+All networking stays on loopback. The AI response evaluation can block, and the planner falls back if the model cannot return a valid complete plan. The GitHub Actions workflow executes deterministic tests, clean runs, expected-failure mutation checks and policy guard validation; the optional Ollama inference is local only.
+
+## Layout
+
+- \`qa_lab/\`: independent ticket-driven scenario runner, planner, oracle, synthetic target.
+- \`http_lab/\`: HTTP contract runner, loopback service and SQLite state.
+- \`llm_eval.py\`: black-box response evaluation; fixed expected code/value rubric.
+- \`policy_guard.py\`: isolated trusted-context guard prototype.
+- \`fixtures/\`, \`tests/\`: fictional input and regression test suite.
+- \`evidence/\`: sanitized, measured local run records.
+- \`docs/\`: QA strategy, decision report, architecture and constraints.
+- \`.github/workflows/qa.yml\`: CI workflow.
+
+## Limitations
+
+Not a production release, model leaderboard or security certification. Inference is a small fixture, not an independent generalization study. Real system integration, browser/mobile adapters, larger held-out evaluation, production-scale performance and authorized security validation remain future extensions.

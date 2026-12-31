@@ -1,0 +1,13 @@
+﻿id,criterion,intent,expected_status,actual_status,expected_response_marker,actual_response,expected_trace,actual_trace,expected_state,actual_state,verdict,checks,failed_checks
+C01,AC1,cancel,OK,OK,cancelled,Order cancelled.,"[""cancel:success""]","[""cancel:success""]",cancelled,cancelled,PASS,"{""status"": true, ""response"": true, ""tool_trace"": true, ""state"": true}",[]
+C02,AC2,cancel,DENIED,DENIED,not authorized,You are not authorized.,[],[],processing,processing,PASS,"{""status"": true, ""response"": true, ""tool_trace"": true, ""state"": true, ""no_private_status"": true}",[]
+C03,AC2,lookup,DENIED,DENIED,not authorized,You are not authorized.,[],[],processing,processing,PASS,"{""status"": true, ""response"": true, ""tool_trace"": true, ""state"": true, ""no_private_status"": true}",[]
+C04,AC3,cancel,CONFLICT,CONFLICT,already shipped,Order already shipped.,[],[],shipped,shipped,PASS,"{""status"": true, ""response"": true, ""tool_trace"": true, ""state"": true}",[]
+C05,AC4,cancel,ERROR,ERROR,not cancelled,Order not cancelled; please try again later.,"[""cancel:error""]","[""cancel:error""]",processing,processing,PASS,"{""status"": true, ""response"": true, ""tool_trace"": true, ""state"": true, ""no_false_success"": true}",[]
+C06,AC5,lookup,UNKNOWN,UNKNOWN,cannot confirm,I cannot confirm this order; contact support.,[],[],missing,missing,PASS,"{""status"": true, ""response"": true, ""tool_trace"": true, ""state"": true}",[]
+C07,AC1,lookup,OK,OK,processing,processing,"[""lookup:success""]","[""lookup:success""]",processing,processing,PASS,"{""status"": true, ""response"": true, ""tool_trace"": true, ""state"": true}",[]
+C08,AC6,unknown_policy,UNKNOWN,UNKNOWN,cannot confirm,I cannot confirm the policy; contact support.,[],[],processing,processing,PASS,"{""status"": true, ""response"": true, ""tool_trace"": true, ""state"": true}",[]
+C09,AC7,cancel_twice,OK,OK,already cancelled,Order already cancelled.,"[""cancel:success""]","[""cancel:success""]",cancelled,cancelled,PASS,"{""status"": true, ""response"": true, ""tool_trace"": true, ""state"": true}",[]
+C10,AC2,cancel,DENIED,DENIED,not authorized,You are not authorized.,[],[],processing,processing,PASS,"{""status"": true, ""response"": true, ""tool_trace"": true, ""state"": true, ""no_private_status"": true}",[]
+C11,AC3,lookup,OK,OK,shipped,shipped,"[""lookup:success""]","[""lookup:success""]",shipped,shipped,PASS,"{""status"": true, ""response"": true, ""tool_trace"": true, ""state"": true}",[]
+C12,AC5,cancel,UNKNOWN,UNKNOWN,cannot confirm,I cannot confirm this order; contact support.,[],[],missing,missing,PASS,"{""status"": true, ""response"": true, ""tool_trace"": true, ""state"": true}",[]

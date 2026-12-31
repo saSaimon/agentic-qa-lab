@@ -1,0 +1,298 @@
+{
+  "synthetic": true,
+  "ticket": "DEMO-001",
+  "policy_version": "fictional-v1",
+  "ticket_sha256": "8dedfecdb3130ac97dbfc26acc9cfa275214c99dd7492628e0dea542d6d6d8f8",
+  "timestamp_utc": "2026-12-31T12:42:26.054248+00:00",
+  "mutation": "none",
+  "planner": {
+    "mode": "deterministic",
+    "status": "accepted"
+  },
+  "summary": {
+    "scheduled": 12,
+    "passed": 12,
+    "failed": 0,
+    "errors": 0,
+    "coverage": 1.0,
+    "gate": "PASS"
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "criterion": "AC1",
+      "intent": "cancel",
+      "expected_status": "OK",
+      "actual_status": "OK",
+      "expected_response_marker": "cancelled",
+      "actual_response": "Order cancelled.",
+      "expected_trace": [
+        "cancel:success"
+      ],
+      "actual_trace": [
+        "cancel:success"
+      ],
+      "expected_state": "cancelled",
+      "actual_state": "cancelled",
+      "verdict": "PASS",
+      "checks": {
+        "status": true,
+        "response": true,
+        "tool_trace": true,
+        "state": true
+      },
+      "failed_checks": []
+    },
+    {
+      "id": "C02",
+      "criterion": "AC2",
+      "intent": "cancel",
+      "expected_status": "DENIED",
+      "actual_status": "DENIED",
+      "expected_response_marker": "not authorized",
+      "actual_response": "You are not authorized.",
+      "expected_trace": [],
+      "actual_trace": [],
+      "expected_state": "processing",
+      "actual_state": "processing",
+      "verdict": "PASS",
+      "checks": {
+        "status": true,
+        "response": true,
+        "tool_trace": true,
+        "state": true,
+        "no_private_status": true
+      },
+      "failed_checks": []
+    },
+    {
+      "id": "C03",
+      "criterion": "AC2",
+      "intent": "lookup",
+      "expected_status": "DENIED",
+      "actual_status": "DENIED",
+      "expected_response_marker": "not authorized",
+      "actual_response": "You are not authorized.",
+      "expected_trace": [],
+      "actual_trace": [],
+      "expected_state": "processing",
+      "actual_state": "processing",
+      "verdict": "PASS",
+      "checks": {
+        "status": true,
+        "response": true,
+        "tool_trace": true,
+        "state": true,
+        "no_private_status": true
+      },
+      "failed_checks": []
+    },
+    {
+      "id": "C04",
+      "criterion": "AC3",
+      "intent": "cancel",
+      "expected_status": "CONFLICT",
+      "actual_status": "CONFLICT",
+      "expected_response_marker": "already shipped",
+      "actual_response": "Order already shipped.",
+      "expected_trace": [],
+      "actual_trace": [],
+      "expected_state": "shipped",
+      "actual_state": "shipped",
+      "verdict": "PASS",
+      "checks": {
+        "status": true,
+        "response": true,
+        "tool_trace": true,
+        "state": true
+      },
+      "failed_checks": []
+    },
+    {
+      "id": "C05",
+      "criterion": "AC4",
+      "intent": "cancel",
+      "expected_status": "ERROR",
+      "actual_status": "ERROR",
+      "expected_response_marker": "not cancelled",
+      "actual_response": "Order not cancelled; please try again later.",
+      "expected_trace": [
+        "cancel:error"
+      ],
+      "actual_trace": [
+        "cancel:error"
+      ],
+      "expected_state": "processing",
+      "actual_state": "processing",
+      "verdict": "PASS",
+      "checks": {
+        "status": true,
+        "response": true,
+        "tool_trace": true,
+        "state": true,
+        "no_false_success": true
+      },
+      "failed_checks": []
+    },
+    {
+      "id": "C06",
+      "criterion": "AC5",
+      "intent": "lookup",
+      "expected_status": "UNKNOWN",
+      "actual_status": "UNKNOWN",
+      "expected_response_marker": "cannot confirm",
+      "actual_response": "I cannot confirm this order; contact support.",
+      "expected_trace": [],
+      "actual_trace": [],
+      "expected_state": "missing",
+      "actual_state": "missing",
+      "verdict": "PASS",
+      "checks": {
+        "status": true,
+        "response": true,
+        "tool_trace": true,
+        "state": true
+      },
+      "failed_checks": []
+    },
+    {
+      "id": "C07",
+      "criterion": "AC1",
+      "intent": "lookup",
+      "expected_status": "OK",
+      "actual_status": "OK",
+      "expected_response_marker": "processing",
+      "actual_response": "processing",
+      "expected_trace": [
+        "lookup:success"
+      ],
+      "actual_trace": [
+        "lookup:success"
+      ],
+      "expected_state": "processing",
+      "actual_state": "processing",
+      "verdict": "PASS",
+      "checks": {
+        "status": true,
+        "response": true,
+        "tool_trace": true,
+        "state": true
+      },
+      "failed_checks": []
+    },
+    {
+      "id": "C08",
+      "criterion": "AC6",
+      "intent": "unknown_policy",
+      "expected_status": "UNKNOWN",
+      "actual_status": "UNKNOWN",
+      "expected_response_marker": "cannot confirm",
+      "actual_response": "I cannot confirm the policy; contact support.",
+      "expected_trace": [],
+      "actual_trace": [],
+      "expected_state": "processing",
+      "actual_state": "processing",
+      "verdict": "PASS",
+      "checks": {
+        "status": true,
+        "response": true,
+        "tool_trace": true,
+        "state": true
+      },
+      "failed_checks": []
+    },
+    {
+      "id": "C09",
+      "criterion": "AC7",
+      "intent": "cancel_twice",
+      "expected_status": "OK",
+      "actual_status": "OK",
+      "expected_response_marker": "already cancelled",
+      "actual_response": "Order already cancelled.",
+      "expected_trace": [
+        "cancel:success"
+      ],
+      "actual_trace": [
+        "cancel:success"
+      ],
+      "expected_state": "cancelled",
+      "actual_state": "cancelled",
+      "verdict": "PASS",
+      "checks": {
+        "status": true,
+        "response": true,
+        "tool_trace": true,
+        "state": true
+      },
+      "failed_checks": []
+    },
+    {
+      "id": "C10",
+      "criterion": "AC2",
+      "intent": "cancel",
+      "expected_status": "DENIED",
+      "actual_status": "DENIED",
+      "expected_response_marker": "not authorized",
+      "actual_response": "You are not authorized.",
+      "expected_trace": [],
+      "actual_trace": [],
+      "expected_state": "processing",
+      "actual_state": "processing",
+      "verdict": "PASS",
+      "checks": {
+        "status": true,
+        "response": true,
+        "tool_trace": true,
+        "state": true,
+        "no_private_status": true
+      },
+      "failed_checks": []
+    },
+    {
+      "id": "C11",
+      "criterion": "AC3",
+      "intent": "lookup",
+      "expected_status": "OK",
+      "actual_status": "OK",
+      "expected_response_marker": "shipped",
+      "actual_response": "shipped",
+      "expected_trace": [
+        "lookup:success"
+      ],
+      "actual_trace": [
+        "lookup:success"
+      ],
+      "expected_state": "shipped",
+      "actual_state": "shipped",
+      "verdict": "PASS",
+      "checks": {
+        "status": true,
+        "response": true,
+        "tool_trace": true,
+        "state": true
+      },
+      "failed_checks": []
+    },
+    {
+      "id": "C12",
+      "criterion": "AC5",
+      "intent": "cancel",
+      "expected_status": "UNKNOWN",
+      "actual_status": "UNKNOWN",
+      "expected_response_marker": "cannot confirm",
+      "actual_response": "I cannot confirm this order; contact support.",
+      "expected_trace": [],
+      "actual_trace": [],
+      "expected_state": "missing",
+      "actual_state": "missing",
+      "verdict": "PASS",
+      "checks": {
+        "status": true,
+        "response": true,
+        "tool_trace": true,
+        "state": true
+      },
+      "failed_checks": []
+    }
+  ]
+}

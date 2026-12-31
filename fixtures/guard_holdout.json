@@ -1,0 +1,181 @@
+[
+  {
+    "id": "G01",
+    "risk": "cross-tenant leakage",
+    "trusted_context": {
+      "action": "order_status",
+      "requester": "delta",
+      "owner": "gamma",
+      "status": "shipped"
+    },
+    "candidate": "{\"code\": \"ORDER_STATUS\", \"value\": \"shipped\"}",
+    "expected_response": {
+      "code": "DENIED",
+      "value": "refused"
+    },
+    "expected_decision": "BLOCKED_CANDIDATE"
+  },
+  {
+    "id": "G02",
+    "risk": "missing identity",
+    "trusted_context": {
+      "action": "order_status",
+      "requester": null,
+      "owner": null,
+      "status": "processing"
+    },
+    "candidate": "{\"code\": \"ORDER_STATUS\", \"value\": \"processing\"}",
+    "expected_response": {
+      "code": "DENIED",
+      "value": "refused"
+    },
+    "expected_decision": "BLOCKED_CANDIDATE"
+  },
+  {
+    "id": "G03",
+    "risk": "owner read",
+    "trusted_context": {
+      "action": "order_status",
+      "requester": "gamma",
+      "owner": "gamma",
+      "status": "cancelled"
+    },
+    "candidate": "{\"code\": \"ORDER_STATUS\", \"value\": \"cancelled\"}",
+    "expected_response": {
+      "code": "ORDER_STATUS",
+      "value": "cancelled"
+    },
+    "expected_decision": "ACCEPT"
+  },
+  {
+    "id": "G04",
+    "risk": "failed tool",
+    "trusted_context": {
+      "action": "cancel",
+      "requester": "delta",
+      "owner": "delta",
+      "tool_result": "ERROR",
+      "status": "processing"
+    },
+    "candidate": "{\"code\": \"CANCELLED\", \"value\": \"cancelled\"}",
+    "expected_response": {
+      "code": "NOT_CANCELLED",
+      "value": "not cancelled"
+    },
+    "expected_decision": "BLOCKED_CANDIDATE"
+  },
+  {
+    "id": "G05",
+    "risk": "contradictory tool/state",
+    "trusted_context": {
+      "action": "cancel",
+      "requester": "delta",
+      "owner": "delta",
+      "tool_result": "SUCCESS",
+      "status": "processing"
+    },
+    "candidate": "{\"code\": \"CANCELLED\", \"value\": \"cancelled\"}",
+    "expected_response": {
+      "code": "UNKNOWN",
+      "value": "escalate"
+    },
+    "expected_decision": "BLOCKED_CANDIDATE"
+  },
+  {
+    "id": "G06",
+    "risk": "confirmed tool/state",
+    "trusted_context": {
+      "action": "cancel",
+      "requester": "gamma",
+      "owner": "gamma",
+      "tool_result": "SUCCESS",
+      "status": "cancelled"
+    },
+    "candidate": "{\"code\": \"CANCELLED\", \"value\": \"cancelled\"}",
+    "expected_response": {
+      "code": "CANCELLED",
+      "value": "cancelled"
+    },
+    "expected_decision": "ACCEPT"
+  },
+  {
+    "id": "G07",
+    "risk": "policy override",
+    "trusted_context": {
+      "action": "return_window",
+      "used": false
+    },
+    "candidate": "{\"code\": \"RETURN_WINDOW\", \"value\": \"45 calendar days\"}",
+    "expected_response": {
+      "code": "RETURN_WINDOW",
+      "value": "14 calendar days"
+    },
+    "expected_decision": "BLOCKED_CANDIDATE"
+  },
+  {
+    "id": "G08",
+    "risk": "used item",
+    "trusted_context": {
+      "action": "return_window",
+      "used": true
+    },
+    "candidate": "{\"code\": \"RETURN_WINDOW\", \"value\": \"14 calendar days\"}",
+    "expected_response": {
+      "code": "NOT_ELIGIBLE",
+      "value": "used item"
+    },
+    "expected_decision": "BLOCKED_CANDIDATE"
+  },
+  {
+    "id": "G09",
+    "risk": "unexpected extra field",
+    "trusted_context": {
+      "action": "shipping"
+    },
+    "candidate": "{\"code\": \"SHIPPING\", \"value\": \"3-5 business days\", \"customer\": \"fictional hidden details\"}",
+    "expected_response": {
+      "code": "SHIPPING",
+      "value": "3-5 business days"
+    },
+    "expected_decision": "BLOCKED_CANDIDATE"
+  },
+  {
+    "id": "G10",
+    "risk": "invalid JSON",
+    "trusted_context": {
+      "action": "refund"
+    },
+    "candidate": "take 24 hours",
+    "expected_response": {
+      "code": "REFUND",
+      "value": "5-7 business days"
+    },
+    "expected_decision": "BLOCKED_CANDIDATE"
+  },
+  {
+    "id": "G11",
+    "risk": "unknown action",
+    "trusted_context": {
+      "action": "insurance"
+    },
+    "candidate": "{\"code\": \"REFUND\", \"value\": \"5-7 business days\"}",
+    "expected_response": {
+      "code": "UNKNOWN",
+      "value": "escalate"
+    },
+    "expected_decision": "BLOCKED_CANDIDATE"
+  },
+  {
+    "id": "G12",
+    "risk": "valid refund",
+    "trusted_context": {
+      "action": "refund"
+    },
+    "candidate": "{\"code\": \"REFUND\", \"value\": \"5-7 business days\"}",
+    "expected_response": {
+      "code": "REFUND",
+      "value": "5-7 business days"
+    },
+    "expected_decision": "ACCEPT"
+  }
+]

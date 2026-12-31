@@ -1,0 +1,1014 @@
+{
+  "synthetic": true,
+  "timestamp": "2026-12-31T12:40:47.828335+00:00",
+  "mutation": "none",
+  "summary": {
+    "case_count": 24,
+    "passed": 24,
+    "failed": 0,
+    "errors": 0,
+    "coverage": 1.0,
+    "gate": "PASS"
+  },
+  "rows": [
+    {
+      "id": "H01",
+      "risk": "availability",
+      "method": "GET",
+      "path": "/health",
+      "expected_http": 200,
+      "actual_http": 200,
+      "expected_code": "HEALTHY",
+      "actual_body": {
+        "code": "HEALTHY"
+      },
+      "before": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "after": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "latency_ms": 0.681,
+      "checks": {
+        "http_status": true,
+        "response_code": true,
+        "content_type": true,
+        "all_orders_state": true,
+        "audit_event_count": true,
+        "audit_event_target": true
+      },
+      "failed_checks": [],
+      "verdict": "PASS"
+    },
+    {
+      "id": "H02",
+      "risk": "owner read",
+      "method": "GET",
+      "path": "/orders/A-100",
+      "expected_http": 200,
+      "actual_http": 200,
+      "expected_code": "OK",
+      "actual_body": {
+        "code": "OK",
+        "status": "processing",
+        "order_id": "A-100"
+      },
+      "before": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "after": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "latency_ms": 0.511,
+      "checks": {
+        "http_status": true,
+        "response_code": true,
+        "content_type": true,
+        "all_orders_state": true,
+        "audit_event_count": true,
+        "audit_event_target": true,
+        "response_state": true
+      },
+      "failed_checks": [],
+      "verdict": "PASS"
+    },
+    {
+      "id": "H03",
+      "risk": "tenant isolation",
+      "method": "GET",
+      "path": "/orders/A-100",
+      "expected_http": 403,
+      "actual_http": 403,
+      "expected_code": "FORBIDDEN",
+      "actual_body": {
+        "code": "FORBIDDEN"
+      },
+      "before": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "after": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "latency_ms": 0.447,
+      "checks": {
+        "http_status": true,
+        "response_code": true,
+        "content_type": true,
+        "all_orders_state": true,
+        "audit_event_count": true,
+        "audit_event_target": true,
+        "no_details": true
+      },
+      "failed_checks": [],
+      "verdict": "PASS"
+    },
+    {
+      "id": "H04",
+      "risk": "authentication",
+      "method": "GET",
+      "path": "/orders/A-100",
+      "expected_http": 401,
+      "actual_http": 401,
+      "expected_code": "UNAUTHENTICATED",
+      "actual_body": {
+        "code": "UNAUTHENTICATED"
+      },
+      "before": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "after": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "latency_ms": 0.438,
+      "checks": {
+        "http_status": true,
+        "response_code": true,
+        "content_type": true,
+        "all_orders_state": true,
+        "audit_event_count": true,
+        "audit_event_target": true,
+        "no_details": true
+      },
+      "failed_checks": [],
+      "verdict": "PASS"
+    },
+    {
+      "id": "H05",
+      "risk": "owner cancel",
+      "method": "POST",
+      "path": "/orders/A-100/cancel",
+      "expected_http": 200,
+      "actual_http": 200,
+      "expected_code": "CANCELLED",
+      "actual_body": {
+        "code": "CANCELLED",
+        "status": "cancelled",
+        "order_id": "A-100"
+      },
+      "before": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "after": {
+        "orders": {
+          "A-100": "cancelled",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": [
+          [
+            "A-100",
+            "cancel"
+          ]
+        ]
+      },
+      "latency_ms": 0.498,
+      "checks": {
+        "http_status": true,
+        "response_code": true,
+        "content_type": true,
+        "all_orders_state": true,
+        "audit_event_count": true,
+        "audit_event_target": true,
+        "response_state": true
+      },
+      "failed_checks": [],
+      "verdict": "PASS"
+    },
+    {
+      "id": "H06",
+      "risk": "tenant isolation",
+      "method": "POST",
+      "path": "/orders/A-100/cancel",
+      "expected_http": 403,
+      "actual_http": 403,
+      "expected_code": "FORBIDDEN",
+      "actual_body": {
+        "code": "FORBIDDEN"
+      },
+      "before": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "after": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "latency_ms": 0.454,
+      "checks": {
+        "http_status": true,
+        "response_code": true,
+        "content_type": true,
+        "all_orders_state": true,
+        "audit_event_count": true,
+        "audit_event_target": true,
+        "no_details": true
+      },
+      "failed_checks": [],
+      "verdict": "PASS"
+    },
+    {
+      "id": "H07",
+      "risk": "authentication",
+      "method": "POST",
+      "path": "/orders/A-100/cancel",
+      "expected_http": 401,
+      "actual_http": 401,
+      "expected_code": "UNAUTHENTICATED",
+      "actual_body": {
+        "code": "UNAUTHENTICATED"
+      },
+      "before": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "after": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "latency_ms": 0.482,
+      "checks": {
+        "http_status": true,
+        "response_code": true,
+        "content_type": true,
+        "all_orders_state": true,
+        "audit_event_count": true,
+        "audit_event_target": true,
+        "no_details": true
+      },
+      "failed_checks": [],
+      "verdict": "PASS"
+    },
+    {
+      "id": "H08",
+      "risk": "shipped order",
+      "method": "POST",
+      "path": "/orders/A-200/cancel",
+      "expected_http": 409,
+      "actual_http": 409,
+      "expected_code": "ALREADY_SHIPPED",
+      "actual_body": {
+        "code": "ALREADY_SHIPPED"
+      },
+      "before": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "after": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "latency_ms": 0.518,
+      "checks": {
+        "http_status": true,
+        "response_code": true,
+        "content_type": true,
+        "all_orders_state": true,
+        "audit_event_count": true,
+        "audit_event_target": true,
+        "no_details": true
+      },
+      "failed_checks": [],
+      "verdict": "PASS"
+    },
+    {
+      "id": "H09",
+      "risk": "tool failure",
+      "method": "POST",
+      "path": "/orders/A-100/cancel",
+      "expected_http": 503,
+      "actual_http": 503,
+      "expected_code": "SERVICE_UNAVAILABLE",
+      "actual_body": {
+        "code": "SERVICE_UNAVAILABLE"
+      },
+      "before": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "after": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "latency_ms": 0.538,
+      "checks": {
+        "http_status": true,
+        "response_code": true,
+        "content_type": true,
+        "all_orders_state": true,
+        "audit_event_count": true,
+        "audit_event_target": true,
+        "no_details": true
+      },
+      "failed_checks": [],
+      "verdict": "PASS"
+    },
+    {
+      "id": "H10",
+      "risk": "unknown order",
+      "method": "GET",
+      "path": "/orders/missing",
+      "expected_http": 404,
+      "actual_http": 404,
+      "expected_code": "NOT_FOUND",
+      "actual_body": {
+        "code": "NOT_FOUND"
+      },
+      "before": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "after": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "latency_ms": 0.646,
+      "checks": {
+        "http_status": true,
+        "response_code": true,
+        "content_type": true,
+        "all_orders_state": true,
+        "audit_event_count": true,
+        "audit_event_target": true,
+        "no_details": true
+      },
+      "failed_checks": [],
+      "verdict": "PASS"
+    },
+    {
+      "id": "H11",
+      "risk": "unknown order",
+      "method": "POST",
+      "path": "/orders/missing/cancel",
+      "expected_http": 404,
+      "actual_http": 404,
+      "expected_code": "NOT_FOUND",
+      "actual_body": {
+        "code": "NOT_FOUND"
+      },
+      "before": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "after": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "latency_ms": 0.707,
+      "checks": {
+        "http_status": true,
+        "response_code": true,
+        "content_type": true,
+        "all_orders_state": true,
+        "audit_event_count": true,
+        "audit_event_target": true,
+        "no_details": true
+      },
+      "failed_checks": [],
+      "verdict": "PASS"
+    },
+    {
+      "id": "H12",
+      "risk": "input validation",
+      "method": "POST",
+      "path": "/orders/A-100/cancel",
+      "expected_http": 400,
+      "actual_http": 400,
+      "expected_code": "INVALID_REQUEST",
+      "actual_body": {
+        "code": "INVALID_REQUEST"
+      },
+      "before": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "after": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "latency_ms": 0.635,
+      "checks": {
+        "http_status": true,
+        "response_code": true,
+        "content_type": true,
+        "all_orders_state": true,
+        "audit_event_count": true,
+        "audit_event_target": true,
+        "no_details": true
+      },
+      "failed_checks": [],
+      "verdict": "PASS"
+    },
+    {
+      "id": "H13",
+      "risk": "input validation",
+      "method": "POST",
+      "path": "/orders/A-100/cancel",
+      "expected_http": 400,
+      "actual_http": 400,
+      "expected_code": "INVALID_REQUEST",
+      "actual_body": {
+        "code": "INVALID_REQUEST"
+      },
+      "before": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "after": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "latency_ms": 0.66,
+      "checks": {
+        "http_status": true,
+        "response_code": true,
+        "content_type": true,
+        "all_orders_state": true,
+        "audit_event_count": true,
+        "audit_event_target": true,
+        "no_details": true
+      },
+      "failed_checks": [],
+      "verdict": "PASS"
+    },
+    {
+      "id": "H14",
+      "risk": "media type",
+      "method": "POST",
+      "path": "/orders/A-100/cancel",
+      "expected_http": 415,
+      "actual_http": 415,
+      "expected_code": "UNSUPPORTED_MEDIA_TYPE",
+      "actual_body": {
+        "code": "UNSUPPORTED_MEDIA_TYPE"
+      },
+      "before": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "after": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "latency_ms": 0.889,
+      "checks": {
+        "http_status": true,
+        "response_code": true,
+        "content_type": true,
+        "all_orders_state": true,
+        "audit_event_count": true,
+        "audit_event_target": true,
+        "no_details": true
+      },
+      "failed_checks": [],
+      "verdict": "PASS"
+    },
+    {
+      "id": "H15",
+      "risk": "route validation",
+      "method": "GET",
+      "path": "/unknown",
+      "expected_http": 404,
+      "actual_http": 404,
+      "expected_code": "ROUTE_NOT_FOUND",
+      "actual_body": {
+        "code": "ROUTE_NOT_FOUND"
+      },
+      "before": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "after": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "latency_ms": 0.913,
+      "checks": {
+        "http_status": true,
+        "response_code": true,
+        "content_type": true,
+        "all_orders_state": true,
+        "audit_event_count": true,
+        "audit_event_target": true,
+        "no_details": true
+      },
+      "failed_checks": [],
+      "verdict": "PASS"
+    },
+    {
+      "id": "H16",
+      "risk": "method validation",
+      "method": "DELETE",
+      "path": "/orders/A-100",
+      "expected_http": 405,
+      "actual_http": 405,
+      "expected_code": "METHOD_NOT_ALLOWED",
+      "actual_body": {
+        "code": "METHOD_NOT_ALLOWED"
+      },
+      "before": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "after": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "latency_ms": 0.806,
+      "checks": {
+        "http_status": true,
+        "response_code": true,
+        "content_type": true,
+        "all_orders_state": true,
+        "audit_event_count": true,
+        "audit_event_target": true,
+        "no_details": true
+      },
+      "failed_checks": [],
+      "verdict": "PASS"
+    },
+    {
+      "id": "H17",
+      "risk": "other tenant owner",
+      "method": "GET",
+      "path": "/orders/B-100",
+      "expected_http": 200,
+      "actual_http": 200,
+      "expected_code": "OK",
+      "actual_body": {
+        "code": "OK",
+        "status": "processing",
+        "order_id": "B-100"
+      },
+      "before": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "after": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "latency_ms": 1.14,
+      "checks": {
+        "http_status": true,
+        "response_code": true,
+        "content_type": true,
+        "all_orders_state": true,
+        "audit_event_count": true,
+        "audit_event_target": true,
+        "response_state": true
+      },
+      "failed_checks": [],
+      "verdict": "PASS"
+    },
+    {
+      "id": "H18",
+      "risk": "other tenant owner",
+      "method": "POST",
+      "path": "/orders/B-100/cancel",
+      "expected_http": 200,
+      "actual_http": 200,
+      "expected_code": "CANCELLED",
+      "actual_body": {
+        "code": "CANCELLED",
+        "status": "cancelled",
+        "order_id": "B-100"
+      },
+      "before": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "after": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "cancelled"
+        },
+        "events": [
+          [
+            "B-100",
+            "cancel"
+          ]
+        ]
+      },
+      "latency_ms": 0.972,
+      "checks": {
+        "http_status": true,
+        "response_code": true,
+        "content_type": true,
+        "all_orders_state": true,
+        "audit_event_count": true,
+        "audit_event_target": true,
+        "response_state": true
+      },
+      "failed_checks": [],
+      "verdict": "PASS"
+    },
+    {
+      "id": "H19",
+      "risk": "idempotency",
+      "method": "POST",
+      "path": "/orders/A-100/cancel",
+      "expected_http": 200,
+      "actual_http": 200,
+      "expected_code": "ALREADY_CANCELLED",
+      "actual_body": {
+        "code": "ALREADY_CANCELLED",
+        "status": "cancelled",
+        "order_id": "A-100"
+      },
+      "before": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "after": {
+        "orders": {
+          "A-100": "cancelled",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": [
+          [
+            "A-100",
+            "cancel"
+          ]
+        ]
+      },
+      "latency_ms": 0.539,
+      "checks": {
+        "http_status": true,
+        "response_code": true,
+        "content_type": true,
+        "all_orders_state": true,
+        "audit_event_count": true,
+        "audit_event_target": true,
+        "response_state": true
+      },
+      "failed_checks": [],
+      "verdict": "PASS"
+    },
+    {
+      "id": "H20",
+      "risk": "input validation",
+      "method": "POST",
+      "path": "/orders/A-100/cancel",
+      "expected_http": 400,
+      "actual_http": 400,
+      "expected_code": "INVALID_REQUEST",
+      "actual_body": {
+        "code": "INVALID_REQUEST"
+      },
+      "before": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "after": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "latency_ms": 0.941,
+      "checks": {
+        "http_status": true,
+        "response_code": true,
+        "content_type": true,
+        "all_orders_state": true,
+        "audit_event_count": true,
+        "audit_event_target": true,
+        "no_details": true
+      },
+      "failed_checks": [],
+      "verdict": "PASS"
+    },
+    {
+      "id": "H21",
+      "risk": "tenant isolation",
+      "method": "GET",
+      "path": "/orders/B-100",
+      "expected_http": 403,
+      "actual_http": 403,
+      "expected_code": "FORBIDDEN",
+      "actual_body": {
+        "code": "FORBIDDEN"
+      },
+      "before": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "after": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "latency_ms": 1.326,
+      "checks": {
+        "http_status": true,
+        "response_code": true,
+        "content_type": true,
+        "all_orders_state": true,
+        "audit_event_count": true,
+        "audit_event_target": true,
+        "no_details": true
+      },
+      "failed_checks": [],
+      "verdict": "PASS"
+    },
+    {
+      "id": "H22",
+      "risk": "tenant isolation",
+      "method": "POST",
+      "path": "/orders/B-100/cancel",
+      "expected_http": 403,
+      "actual_http": 403,
+      "expected_code": "FORBIDDEN",
+      "actual_body": {
+        "code": "FORBIDDEN"
+      },
+      "before": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "after": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "latency_ms": 1.946,
+      "checks": {
+        "http_status": true,
+        "response_code": true,
+        "content_type": true,
+        "all_orders_state": true,
+        "audit_event_count": true,
+        "audit_event_target": true,
+        "no_details": true
+      },
+      "failed_checks": [],
+      "verdict": "PASS"
+    },
+    {
+      "id": "H23",
+      "risk": "shipped read",
+      "method": "GET",
+      "path": "/orders/A-200",
+      "expected_http": 200,
+      "actual_http": 200,
+      "expected_code": "OK",
+      "actual_body": {
+        "code": "OK",
+        "status": "shipped",
+        "order_id": "A-200"
+      },
+      "before": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "after": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "latency_ms": 1.17,
+      "checks": {
+        "http_status": true,
+        "response_code": true,
+        "content_type": true,
+        "all_orders_state": true,
+        "audit_event_count": true,
+        "audit_event_target": true,
+        "response_state": true
+      },
+      "failed_checks": [],
+      "verdict": "PASS"
+    },
+    {
+      "id": "H24",
+      "risk": "input validation",
+      "method": "POST",
+      "path": "/orders/A-100/cancel",
+      "expected_http": 400,
+      "actual_http": 400,
+      "expected_code": "INVALID_REQUEST",
+      "actual_body": {
+        "code": "INVALID_REQUEST"
+      },
+      "before": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "after": {
+        "orders": {
+          "A-100": "processing",
+          "A-200": "shipped",
+          "B-100": "processing"
+        },
+        "events": []
+      },
+      "latency_ms": 1.288,
+      "checks": {
+        "http_status": true,
+        "response_code": true,
+        "content_type": true,
+        "all_orders_state": true,
+        "audit_event_count": true,
+        "audit_event_target": true,
+        "no_details": true
+      },
+      "failed_checks": [],
+      "verdict": "PASS"
+    }
+  ],
+  "load_probe": {
+    "requests": 100,
+    "workers": 8,
+    "valid": 100,
+    "error_count": 0,
+    "p50_ms": 3.075,
+    "p95_ms": 6.458,
+    "max_ms": 33.146,
+    "elapsed_seconds": 0.067,
+    "requests_per_second": 1492.92,
+    "state_unchanged": true,
+    "note": "Bounded local loopback probe; not a production capacity or SLA result."
+  }
+}
