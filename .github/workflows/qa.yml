@@ -30,6 +30,8 @@ jobs:
           code=$?
           test "$code" -eq 1
       - run: python policy_guard.py --output reports/guard-holdout
+      - name: Expanded constrained orchestration matrix
+        run: python -m agentic_matrix.run --output reports/agentic-matrix
       - uses: actions/upload-artifact@v4
         with:
           name: synthetic-qa-evidence-${{ matrix.python-version }}

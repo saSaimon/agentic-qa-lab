@@ -29,6 +29,22 @@ The dashboard upgrade was additionally verified locally with 27/27 tests on Pyth
 
 The raw model failed privacy and policy cases. Some strict contract failures were semantically plausible answers, so the [triage review](evidence/llm/triage-review.csv) retains the original verdict and identifies proposed review categories. Human review remains pending. The guard uses trusted app context; it is an isolated mitigation prototype, not proof that the model or an integrated product has been fixed.
 
+## Expanded agentic orchestration matrix
+
+**268 independently executed logical cases** on both Python 3.14.11 and 3.15.3: 268 passed, zero failures/errors. The matrix adds ticket completeness, malformed/ambiguous typed plans, trusted tool authorization, actual local HTTP/SQLite reconciliation, multi-step lifecycle, policy-response safety, mutation detection and an explicit human-review gate.
+
+49 actual orchestrated HTTP steps plus 22 mutation-control/injection HTTP steps; 9/9 intentional regressions detected. Automated gate PASS; **release HUMAN_REVIEW_REQUIRED**. This is deterministic synthetic candidate execution, not 268 live LLM prompts or a model accuracy claim. The archived actual Ollama result and original HTTP baseline remain separate and unchanged.
+
+- [Expanded matrix architecture, scope and run instructions](agentic_matrix/README.md)
+- [Actual case-by-case HTML evidence](evidence/agentic-matrix/index.html) · [JSON](evidence/agentic-matrix/report.json) · [JUnit](evidence/agentic-matrix/junit.xml)
+- [Python 3.14 rerun](evidence/agentic-matrix/report-python314.json)
+
+Run from repository root:
+
+```bash
+python3.15 -m agentic_matrix.run --output reports/agentic-matrix-new
+```
+
 ## Architecture
 
 ```mermaid
