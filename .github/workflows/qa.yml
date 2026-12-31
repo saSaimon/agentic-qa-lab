@@ -1,13 +1,19 @@
 name: QA lab verification
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.14', '3.15']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: ${{ matrix.python-version }}
       - run: python -m unittest discover -s tests -v
       - run: python -m qa_lab --ticket fixtures/ticket.json --output reports/clean
       - name: Intentional regressions must block release
@@ -26,5 +32,5 @@ jobs:
       - run: python policy_guard.py --output reports/guard-holdout
       - uses: actions/upload-artifact@v4
         with:
-          name: synthetic-qa-evidence
+          name: synthetic-qa-evidence-${{ matrix.python-version }}
           path: reports/
